@@ -42,7 +42,6 @@
       align-items: center;
       justify-content: space-between;
     }
-
     .nav-logo {
       font-size: 1.25rem;
       font-weight: 700;
@@ -50,16 +49,8 @@
       text-decoration: none;
       letter-spacing: 0.01em;
     }
-
-    .nav-logo span {
-      color: var(--oranje);
-    }
-
-    .nav-tagline {
-      font-size: 0.8rem;
-      opacity: 0.7;
-      font-weight: 400;
-    }
+    .nav-logo span { color: var(--oranje); }
+    .nav-tagline { font-size: 0.8rem; opacity: 0.7; font-weight: 400; }
 
     /* ── BUTTONS ────────────────────────────────────────────────── */
     .btn-primary {
@@ -93,32 +84,21 @@
       cursor: pointer;
       transition: background 0.15s, color 0.15s;
     }
-    .btn-secondary:hover {
-      background: var(--blauw);
-      color: var(--wit);
+    .btn-secondary:hover { background: var(--blauw); color: var(--wit); }
+    .btn-secondary:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
     }
+    .btn-secondary:disabled:hover { background: var(--wit); color: var(--blauw); }
 
     /* ── LAYOUT ─────────────────────────────────────────────────── */
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
+    .container { max-width: 720px; margin: 0 auto; padding: 0 24px; }
 
-    .page {
-      display: none;
-      min-height: calc(100vh - 70px);
-    }
+    .page { display: none; min-height: calc(100vh - 70px); }
     .page.active { display: block; }
 
     /* ── STARTSCHERM ────────────────────────────────────────────── */
-    #page-start {
-      padding: 64px 0 80px;
-    }
-
-    .start-header {
-      margin-bottom: 40px;
-    }
+    #page-start { padding: 64px 0 80px; }
 
     .start-badge {
       display: inline-block;
@@ -140,19 +120,13 @@
       line-height: 1.25;
       margin-bottom: 16px;
     }
-
-    .start-header p {
-      font-size: 1.05rem;
-      color: var(--subtekst);
-      max-width: 560px;
-    }
+    .start-header p { font-size: 1.05rem; color: var(--subtekst); max-width: 560px; }
 
     .start-info {
       display: flex;
       gap: 32px;
       margin: 32px 0 40px;
     }
-
     .start-info-item {
       display: flex;
       align-items: center;
@@ -160,7 +134,6 @@
       font-size: 0.9rem;
       color: var(--subtekst);
     }
-
     .start-info-item .icon {
       width: 36px;
       height: 36px;
@@ -179,7 +152,6 @@
       padding: 36px;
       max-width: 480px;
     }
-
     .start-form label {
       display: block;
       font-weight: 600;
@@ -187,7 +159,6 @@
       margin-bottom: 8px;
       font-size: 0.95rem;
     }
-
     .start-form input {
       width: 100%;
       padding: 12px 16px;
@@ -200,40 +171,166 @@
       transition: border-color 0.15s;
       margin-bottom: 24px;
     }
+    .start-form input:focus { outline: none; border-color: var(--blauw); }
+    .start-form input.error { border-color: var(--fout); }
 
-    .start-form input:focus {
-      outline: none;
-      border-color: var(--blauw);
-    }
-
-    .start-form input.error {
-      border-color: var(--fout);
-    }
-
-    .error-msg {
-      font-size: 0.85rem;
-      color: var(--fout);
-      margin-top: -18px;
-      margin-bottom: 20px;
-      display: none;
-    }
+    .error-msg { font-size: 0.85rem; color: var(--fout); margin-top: -18px; margin-bottom: 20px; display: none; }
     .error-msg.visible { display: block; }
 
-    /* ── HR PLACEHOLDER ─────────────────────────────────────────── */
-    #page-hr-placeholder {
-      padding: 80px 0;
-      text-align: center;
-    }
+    /* ── VRAGENFLOW ─────────────────────────────────────────────── */
+    #page-vragen { padding: 0 0 80px; }
 
-    #page-hr-placeholder h2 {
-      color: var(--blauw);
-      font-size: 1.6rem;
-      margin-bottom: 12px;
+    /* Voortgangsbalk */
+    .progress-header {
+      background: var(--wit);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
     }
+    .progress-header .container { display: flex; align-items: center; gap: 16px; }
 
-    #page-hr-placeholder p {
+    .progress-label {
+      font-size: 0.82rem;
+      font-weight: 600;
       color: var(--subtekst);
+      white-space: nowrap;
+      min-width: 110px;
     }
+    .progress-track {
+      flex: 1;
+      height: 6px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--oranje);
+      border-radius: 99px;
+      transition: width 0.3s ease;
+    }
+    .progress-pct {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--blauw);
+      white-space: nowrap;
+      min-width: 36px;
+      text-align: right;
+    }
+
+    /* Vraag kaart */
+    .vraag-wrap { padding: 40px 0 0; }
+
+    .vraag-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .vraag-competentie {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--wit);
+      background: var(--blauw);
+      padding: 4px 12px;
+      border-radius: 99px;
+    }
+    .vraag-subcompetentie {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--blauw);
+      background: var(--lichtgrijs);
+      padding: 4px 12px;
+      border-radius: 99px;
+    }
+
+    .vraag-tekst {
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--blauw);
+      line-height: 1.5;
+      margin-bottom: 28px;
+    }
+
+    /* Antwoordopties */
+    .opties-lijst { display: flex; flex-direction: column; gap: 12px; margin-bottom: 36px; }
+
+    .optie-blok {
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      padding: 16px 20px;
+      background: var(--wit);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, transform 0.1s;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      text-align: left;
+      width: 100%;
+      font-family: 'Poppins', sans-serif;
+    }
+    .optie-blok:hover {
+      border-color: var(--blauw-mid);
+      background: #f0f4fb;
+      transform: translateX(2px);
+    }
+    .optie-blok.geselecteerd {
+      border-color: var(--oranje);
+      background: #FFF3EE;
+    }
+    .optie-blok.geselecteerd:hover {
+      border-color: var(--oranje-hover);
+      background: #FFE8DC;
+      transform: translateX(2px);
+    }
+
+    .optie-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--lichtgrijs);
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--subtekst);
+      flex-shrink: 0;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .optie-blok.geselecteerd .optie-letter {
+      background: var(--oranje);
+      border-color: var(--oranje);
+      color: var(--wit);
+    }
+
+    .optie-tekst { font-size: 0.95rem; color: var(--tekst); line-height: 1.5; padding-top: 2px; }
+
+    /* Navigatieknoppen */
+    .vraag-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── HR PLACEHOLDER ─────────────────────────────────────────── */
+    #page-hr-placeholder { padding: 80px 0; text-align: center; }
+    #page-hr-placeholder h2 { color: var(--blauw); font-size: 1.6rem; margin-bottom: 12px; }
+    #page-hr-placeholder p { color: var(--subtekst); }
+
+    /* ── RESULTATEN PLACEHOLDER ─────────────────────────────────── */
+    #page-resultaten-placeholder { padding: 80px 0; text-align: center; }
+    #page-resultaten-placeholder h2 { color: var(--blauw); font-size: 1.6rem; margin-bottom: 12px; }
+    #page-resultaten-placeholder p { color: var(--subtekst); }
 
     /* ── FOOTER ─────────────────────────────────────────────────── */
     .footer {
@@ -253,6 +350,8 @@
       .start-header h1 { font-size: 1.7rem; }
       .start-info { flex-direction: column; gap: 16px; }
       .start-form { padding: 24px 20px; }
+      .vraag-tekst { font-size: 1rem; }
+      .optie-blok { padding: 14px 16px; }
     }
   </style>
 </head>
@@ -271,7 +370,6 @@
       <h1>Klaar om te laten zien wie je bent?</h1>
       <p>Blue Bricks gelooft dat succes begint bij mensen. Dit assessment helpt ons om jouw werkstijl en denkvermogen beter te begrijpen. Er zijn geen trucjes — beantwoord elke vraag zoals jij het in de praktijk zou doen.</p>
     </div>
-
     <div class="start-info">
       <div class="start-info-item">
         <div class="icon">📋</div>
@@ -286,17 +384,45 @@
         <span><strong>Eerlijk antwoorden</strong><br>geen goede of foute keuze</span>
       </div>
     </div>
-
     <div class="start-form">
       <label for="kandidaat-naam">Jouw volledige naam</label>
-      <input
-        type="text"
-        id="kandidaat-naam"
-        placeholder="Bijv. Jan de Vries"
-        autocomplete="name"
-      />
+      <input type="text" id="kandidaat-naam" placeholder="Bijv. Jan de Vries" autocomplete="name" />
       <div class="error-msg" id="naam-error">Vul je naam in om door te gaan.</div>
       <button class="btn-primary" onclick="startAssessment()">Aan de slag →</button>
+    </div>
+  </div>
+
+  <!-- ── VRAGENFLOW ────────────────────────────────────────────── -->
+  <div id="page-vragen" class="page">
+    <div class="progress-header">
+      <div class="container">
+        <span class="progress-label" id="progress-label">Vraag 1 van 40</span>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+        </div>
+        <span class="progress-pct" id="progress-pct">0%</span>
+      </div>
+    </div>
+
+    <div class="vraag-wrap container">
+      <div class="vraag-meta">
+        <span class="vraag-competentie" id="vraag-competentie"></span>
+        <span class="vraag-subcompetentie" id="vraag-subcompetentie"></span>
+      </div>
+      <p class="vraag-tekst" id="vraag-tekst"></p>
+      <div class="opties-lijst" id="opties-lijst"></div>
+      <div class="vraag-nav">
+        <button class="btn-secondary" id="btn-vorige" onclick="vorigeVraag()">← Vorige</button>
+        <button class="btn-primary" id="btn-volgende" onclick="volgendeVraag()" disabled>Volgende vraag →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── RESULTATEN PLACEHOLDER ────────────────────────────────── -->
+  <div id="page-resultaten-placeholder" class="page">
+    <div class="container">
+      <h2>Resultaten worden berekend...</h2>
+      <p>Scoringslogica en resultatenscherm komen in fase 3.</p>
     </div>
   </div>
 
@@ -314,13 +440,567 @@
   </footer>
 
   <script>
-    // ── ROUTER ──────────────────────────────────────────────────
+    // ═══════════════════════════════════════════════════════════════
+    // VRAGENDATA — alle 40 vragen (scores verborgen in UI)
+    // ═══════════════════════════════════════════════════════════════
+    const VRAGEN = [
+      // ── ANALYTISCH VERMOGEN: Probleemdiagnose (Q1–5) ──────────
+      {
+        id: 1,
+        competentie: "Analytisch vermogen",
+        subcompetentie: "Probleemdiagnose",
+        subKey: "probleemdiagnose",
+        tekst: "Een afdelingsmanager bij een gemeente vraagt je: \"We willen een nieuw systeem om onze vergunningaanvragen bij te houden. Kun je helpen met de selectie?\" Wat doe je als eerste?",
+        opties: [
+          { letter: "A", tekst: "Een longlist van systemen maken en vergelijken.", score: 1 },
+          { letter: "B", tekst: "Vragen naar de aanleiding: wat loopt er nu mis en waarom is een nieuw systeem de gedachte?", score: 4 },
+          { letter: "C", tekst: "Demo's inplannen met leveranciers om snel een beeld te krijgen.", score: 0 },
+          { letter: "D", tekst: "Een projectplan schrijven voor de selectieprocedure.", score: 1 }
+        ]
+      },
+      {
+        id: 2,
+        competentie: "Analytisch vermogen",
+        subcompetentie: "Probleemdiagnose",
+        subKey: "probleemdiagnose",
+        tekst: "Tijdens een intakegesprek zegt de directeur van een woningcorporatie: \"Onze medewerkers werken niet goed samen. We willen een nieuw intranet.\" Je spreekt daarna drie medewerkers. Zij zeggen dat ze prima samenwerken, maar dat besluiten vanuit de directie nooit duidelijk gecommuniceerd worden. Wat concludeer je?",
+        opties: [
+          { letter: "A", tekst: "Een intranet kan inderdaad helpen — tools lossen dit soort problemen op.", score: 0 },
+          { letter: "B", tekst: "Er is een tegenstrijdigheid tussen het directiebeeld en de medewerkerbeleving — dat vraagt om verder onderzoek voor je conclusies trekt.", score: 4 },
+          { letter: "C", tekst: "De directeur zit dichter op de organisatie en zal wel gelijk hebben.", score: 1 },
+          { letter: "D", tekst: "Dit is een cultuurprobleem — een teamcoach inschakelen is effectiever dan een intranet.", score: 2 }
+        ]
+      },
+      {
+        id: 3,
+        competentie: "Analytisch vermogen",
+        subcompetentie: "Probleemdiagnose",
+        subKey: "probleemdiagnose",
+        tekst: "Een logistiek bedrijf vraagt je om hun SAP-implementatie te \"redden\". Het project loopt zes maanden vertraging op. De projectmanager wijt dit aan de complexiteit van de migratie. Wat is je eerste analytische stap?",
+        opties: [
+          { letter: "A", tekst: "Het projectplan en de voortgangsrapportages grondig analyseren.", score: 2 },
+          { letter: "B", tekst: "De projectmanager uitgebreid spreken om zijn perspectief te begrijpen.", score: 1 },
+          { letter: "C", tekst: "Naast het projectplan ook de besluitvorming en eigenaarschap in kaart brengen — vertraging is zelden puur technisch.", score: 4 },
+          { letter: "D", tekst: "Een externe audit voorstellen zodat er objectief gekeken wordt.", score: 1 }
+        ]
+      },
+      {
+        id: 4,
+        competentie: "Analytisch vermogen",
+        subcompetentie: "Probleemdiagnose",
+        subKey: "probleemdiagnose",
+        tekst: "Een HR-directeur zegt: \"We willen selfservice voor medewerkers zodat ze zelf hun verlof en declaraties kunnen beheren. Dat scheelt ons veel administratie.\" Jij hebt dit bij drie andere klanten gedaan. Bij twee van de drie leverde het juist meer werk op voor HR in de eerste twee jaar. Wat doe je?",
+        opties: [
+          { letter: "A", tekst: "Je eigen ervaring delen en voorstellen om de businesscase samen te herzien.", score: 2 },
+          { letter: "B", tekst: "De opdracht accepteren — de klant weet wat hij wil en dat is jouw uitgangspunt.", score: 0 },
+          { letter: "C", tekst: "De aannames achter de verwachte besparing blootleggen en toetsen op deze specifieke situatie.", score: 4 },
+          { letter: "D", tekst: "Een pilot voorstellen zodat je de aannames in de praktijk kunt testen.", score: 2 }
+        ]
+      },
+      {
+        id: 5,
+        competentie: "Analytisch vermogen",
+        subcompetentie: "Probleemdiagnose",
+        subKey: "probleemdiagnose",
+        tekst: "Een gemeente heeft drie jaar geleden een zaaksysteem geïmplementeerd. Burgers klagen over lange doorlooptijden. De wethouder wil weten of het systeem vervangen moet worden. De data laat zien: 80% van de doorlooptijd zit in wachttijd tussen afdelingen, niet in de verwerkingstijd per afdeling. Wat is je conclusie en advies?",
+        opties: [
+          { letter: "A", tekst: "Het systeem werkt goed — het probleem zit in de organisatie en systeemvervanging lost dit niet op.", score: 4 },
+          { letter: "B", tekst: "Het systeem ondersteunt de samenwerking tussen afdelingen onvoldoende — dit is een systeemprobleem.", score: 1 },
+          { letter: "C", tekst: "De data is onvolledig om een conclusie te trekken — meer onderzoek is nodig.", score: 2 },
+          { letter: "D", tekst: "Beide scenario's presenteren en de wethouder laten beslissen.", score: 1 }
+        ]
+      },
+
+      // ── ANALYTISCH VERMOGEN: Informatiestructurering (Q6–10) ──
+      {
+        id: 6,
+        competentie: "Analytisch vermogen",
+        subcompetentie: "Informatiestructurering",
+        subKey: "informatiestructurering",
+        tekst: "Je krijgt van een klant een map met 14 documenten. Je hebt twee uur om je voor te bereiden op een gesprek met de directie. Wat doe je?",
+        opties: [
+          { letter: "A", tekst: "Alles chronologisch doorlezen zodat je niets mist.", score: 1 },
+          { letter: "B", tekst: "Eerst bepalen wat je wilt weten en waarover, dan de relevante documenten selecteren.", score: 4 },
+          { letter: "C", tekst: "De contactpersoon vragen welke documenten het belangrijkst zijn.", score: 2 },
+          { letter: "D", tekst: "Snel scannen op trefwoorden en de meest recente documenten lezen.", score: 1 }
+        ]
+      },
+      {
+        id: 7,
+        competentie: "Analytisch vermogen",
+        subcompetentie: "Informatiestructurering",
+        subKey: "informatiestructurering",
+        tekst: "In een workshop met acht stakeholders komen 35 losse wensen, klachten en ideeën op tafel. De tijdsdruk is hoog. Hoe organiseer je dit?",
+        opties: [
+          { letter: "A", tekst: "Alles noteren en later verwerken tot een overzicht.", score: 1 },
+          { letter: "B", tekst: "Live groeperen op thema, hardop benoemen wat je doet en de groepering laten valideren door de groep.", score: 4 },
+          { letter: "C", tekst: "De vijf meest genoemde punten kiezen en de rest parkeren.", score: 2 },
+          { letter: "D", tekst: "Een stakeholder achteraf een samenvatting laten maken.", score: 0 }
+        ]
+      },
+      {
+        id: 8,
+        competentie: "Analytisch vermogen",
+        subcompetentie: "Informatiestructurering",
+        subKey: "informatiestructurering",
+        tekst: "Je analyseert een inkoopproces met 12 stappen, 4 afdelingen en 3 systemen. Je moet dit uitleggen aan een nieuwe projectmedewerker die start volgende week. Hoe structureer je de uitleg?",
+        opties: [
+          { letter: "A", tekst: "Alle beschikbare documentatie sturen zodat hij zich goed kan inlezen.", score: 0 },
+          { letter: "B", tekst: "Beginnen bij het doel van het proces, dan de stappen in logische clusters uitleggen.", score: 4 },
+          { letter: "C", tekst: "Stap voor stap alle 12 stappen doorlopen zodat hij een compleet beeld heeft.", score: 2 },
+          { letter: "D", tekst: "Een sessie plannen met de proceseigenaar — die legt het het beste uit.", score: 1 }
+        ]
+      },
+      {
+        id: 9,
+        competentie: "Analytisch vermogen",
+        subcompetentie: "Informatiestructurering",
+        subKey: "informatiestructurering",
+        tekst: "Tijdens een requirementsessie zegt een gebruiker: \"Het systeem moet snel zijn, gebruiksvriendelijk, altijd beschikbaar en alle huidige functionaliteit bevatten — maar ook flexibel genoeg voor toekomstige wensen.\" Wat doe je met deze input?",
+        opties: [
+          { letter: "A", tekst: "De wensen noteren en meenemen in de requirementsdocumentatie.", score: 1 },
+          { letter: "B", tekst: "Per wens doorvragen wat dit concreet betekent en wat de minimale lat is.", score: 4 },
+          { letter: "C", tekst: "Vragen om een prioriteitslijst zodat je weet wat het zwaarst weegt.", score: 2 },
+          { letter: "D", tekst: "De scope beperken tot de meest essentiële wensen.", score: 1 }
+        ]
+      },
+      {
+        id: 10,
+        competentie: "Analytisch vermogen",
+        subcompetentie: "Informatiestructurering",
+        subKey: "informatiestructurering",
+        tekst: "Je hebt alle requirements opgehaald voor een nieuw klantportaal. Er zijn 87 functionele wensen genoteerd. De opdrachtgever wil weten wat er in de eerste release moet zitten. Hoe ga je te werk?",
+        opties: [
+          { letter: "A", tekst: "Sorteren op hoe vaak een wens is genoemd — wat het meest wordt gevraagd, zit er in.", score: 1 },
+          { letter: "B", tekst: "Samen met de opdrachtgever criteria opstellen voor prioritering en de wensen daarop scoren.", score: 4 },
+          { letter: "C", tekst: "Een MoSCoW-analyse maken en die laten valideren door de opdrachtgever.", score: 2 },
+          { letter: "D", tekst: "Alle 87 wensen in fases verdelen en een roadmap maken.", score: 1 }
+        ]
+      },
+
+      // ── ANALYTISCH VERMOGEN: Procesinzicht (Q11–15) ───────────
+      {
+        id: 11,
+        competentie: "Analytisch vermogen",
+        subcompetentie: "Procesinzicht",
+        subKey: "procesinzicht",
+        tekst: "Je loopt een inkoopproces door bij een productiebedrijf. Een medewerker vertelt dat het goedkeuringsproces \"soms wel drie weken duurt\". Je ziet in het systeem dat de gemiddelde doorlooptijd 4 dagen is. Wat doe je met dit verschil?",
+        opties: [
+          { letter: "A", tekst: "De systeemdata als uitgangspunt nemen — die is objectiever dan individuele beleving.", score: 1 },
+          { letter: "B", tekst: "Uitzoeken in welke categorieën of situaties de doorlooptijd structureel langer is.", score: 4 },
+          { letter: "C", tekst: "Meer medewerkers interviewen om een betrouwbaarder beeld te krijgen.", score: 2 },
+          { letter: "D", tekst: "Concluderen dat er een perceptieprobleem is en betere communicatie adviseren.", score: 0 }
+        ]
+      },
+      {
+        id: 12,
+        competentie: "Analytisch vermogen",
+        subcompetentie: "Procesinzicht",
+        subKey: "procesinzicht",
+        tekst: "Je analyseert een declaratieproces. Je ziet dat 30% van de declaraties teruggestuurd wordt voor correctie. Wat is je eerste hypothese over de oorzaak?",
+        opties: [
+          { letter: "A", tekst: "Medewerkers begrijpen de regels niet — trainingen zouden helpen.", score: 1 },
+          { letter: "B", tekst: "Het systeem is niet gebruiksvriendelijk genoeg — een UX-verbetering is nodig.", score: 1 },
+          { letter: "C", tekst: "De terugkoppeling bij afwijzing is te vaag — medewerkers weten niet wat er fout gaat.", score: 1 },
+          { letter: "D", tekst: "Eerst het patroon in de teruggestuurde declaraties analyseren voor je een hypothese stelt.", score: 4 }
+        ]
+      },
+      {
+        id: 13,
+        competentie: "Analytisch vermogen",
+        subcompetentie: "Procesinzicht",
+        subKey: "procesinzicht",
+        tekst: "Een zorginstelling wil een patiëntenportaal implementeren. Verpleegkundigen klagen over meer administratie. IT zegt dat het portaal juist bespaart. Hoe onderzoek je wie gelijk heeft?",
+        opties: [
+          { letter: "A", tekst: "De huidige tijdsbesteding per taak meten en de netto impact van het portaal bepalen.", score: 4 },
+          { letter: "B", tekst: "De leverancier om een businesscase met benchmarks vragen.", score: 1 },
+          { letter: "C", tekst: "Een tijdschrijfexperiment opzetten met vijf verpleegkundigen.", score: 2 },
+          { letter: "D", tekst: "Een werksessie organiseren om verwachtingen te aligneren.", score: 1 }
+        ]
+      },
+      {
+        id: 14,
+        competentie: "Analytisch vermogen",
+        subcompetentie: "Procesinzicht",
+        subKey: "procesinzicht",
+        tekst: "Een gemeente wil een nieuw zaaksysteem. Je inventariseert de huidige werkwijze en ontdekt dat medewerkers naast het officiële systeem ook werken met persoonlijke Excel-bestanden en e-mailmappen als \"echt\" archief. Wat betekent dit voor je aanpak?",
+        opties: [
+          { letter: "A", tekst: "Excel en e-mail als archief verbieden — dat is de eerste stap naar een schone situatie.", score: 0 },
+          { letter: "B", tekst: "Onderzoeken waarom het officiële systeem tekortschiet — dat is de echte requirement.", score: 4 },
+          { letter: "C", tekst: "De Excel-structuur als basis nemen voor het datamodel van het nieuwe systeem.", score: 2 },
+          { letter: "D", tekst: "Het risico noteren en change management adviseren als onderdeel van de implementatie.", score: 1 }
+        ]
+      },
+      {
+        id: 15,
+        competentie: "Analytisch vermogen",
+        subcompetentie: "Procesinzicht",
+        subKey: "procesinzicht",
+        tekst: "Je ziet in een procesanalyse dat een handeling door drie verschillende medewerkers gedaan wordt, afhankelijk van wie beschikbaar is. De uitkomst verschilt per uitvoerder. Wat is je diagnose?",
+        opties: [
+          { letter: "A", tekst: "Er is een capaciteitsprobleem — te weinig mensen voor dit werk.", score: 1 },
+          { letter: "B", tekst: "Er ontbreekt een standaard of werkinstructie — variatie in uitkomst wijst op ontbrekende norm.", score: 4 },
+          { letter: "C", tekst: "Er zit kwaliteitsverschil tussen de medewerkers — dit vraagt om bijscholing.", score: 2 },
+          { letter: "D", tekst: "Dit is een bewuste flexibele inrichting — dat hoeft geen probleem te zijn.", score: 0 }
+        ]
+      },
+
+      // ── ANALYTISCH VERMOGEN: IT-Business vertaling (Q16–20) ───
+      {
+        id: 16,
+        competentie: "Analytisch vermogen",
+        subcompetentie: "IT-business vertaling",
+        subKey: "it_business_vertaling",
+        tekst: "Een manager zegt: \"We willen dat het systeem automatisch een signaal geeft als een klacht te lang openstaat.\" Wat vraag je door?",
+        opties: [
+          { letter: "A", tekst: "Welk systeem er gebruikt wordt en of dat notificaties ondersteunt.", score: 1 },
+          { letter: "B", tekst: "Wat \"te lang\" is, welk type klachten, wie het signaal ontvangt en wat de verwachte actie is.", score: 4 },
+          { letter: "C", tekst: "Of IT-capaciteit beschikbaar is om dit te bouwen.", score: 0 },
+          { letter: "D", tekst: "Of er al vergelijkbare functionaliteit in het systeem zit.", score: 2 }
+        ]
+      },
+      {
+        id: 17,
+        competentie: "Analytisch vermogen",
+        subcompetentie: "IT-business vertaling",
+        subKey: "it_business_vertaling",
+        tekst: "Een klant wil dat twee systemen \"met elkaar praten\": als een order aangemaakt wordt in systeem A, moet dat automatisch zichtbaar zijn in systeem B. Welke vragen stel jij voordat je dit uitwerkt?",
+        opties: [
+          { letter: "A", tekst: "Of IT al een bestaande koppeling heeft die hergebruikt kan worden.", score: 1 },
+          { letter: "B", tekst: "Hoe snel de data over moet, welke velden, hoe fouten afgehandeld worden en wie verantwoordelijk is voor de data.", score: 4 },
+          { letter: "C", tekst: "Welke middleware-oplossingen beschikbaar zijn voor dit soort integraties.", score: 1 },
+          { letter: "D", tekst: "De datamodellen van beide systemen in kaart brengen.", score: 2 }
+        ]
+      },
+      {
+        id: 18,
+        competentie: "Analytisch vermogen",
+        subcompetentie: "IT-business vertaling",
+        subKey: "it_business_vertaling",
+        tekst: "Na een requirementsessie zegt de IT-architect dat vijf wensen technisch niet haalbaar zijn binnen de gekozen architectuur. De opdrachtgever wil ze toch. Wat doe je?",
+        opties: [
+          { letter: "A", tekst: "De IT-architecten zijn vaak te conservatief — met de juiste druk kan meer dan gedacht.", score: 0 },
+          { letter: "B", tekst: "IT de beperking concreet laten uitleggen en een gesprek faciliteren over alternatieven.", score: 4 },
+          { letter: "C", tekst: "De vijf wensen laten vallen — techniek is leidend en de opdrachtgever moet dat accepteren.", score: 1 },
+          { letter: "D", tekst: "De opdrachtgever laten kiezen welke vijf wensen hij wil behouden.", score: 2 }
+        ]
+      },
+      {
+        id: 19,
+        competentie: "Analytisch vermogen",
+        subcompetentie: "IT-business vertaling",
+        subKey: "it_business_vertaling",
+        tekst: "Je begeleidde de implementatie van een selfserviceportaal voor een ministerie. Na livegang blijkt dat medewerkers het portaal nauwelijks gebruiken, terwijl alle functionaliteiten correct werken. Wat is hoogstwaarschijnlijk de oorzaak en wat is je eerste stap?",
+        opties: [
+          { letter: "A", tekst: "De UX is waarschijnlijk niet goed — een UX-review voorstellen.", score: 1 },
+          { letter: "B", tekst: "Medewerkers zijn niet goed getraind — een trainingsplan opstellen.", score: 1 },
+          { letter: "C", tekst: "Gebruiksdata analyseren en gesprekken voeren met niet-gebruikers om de echte reden te achterhalen.", score: 4 },
+          { letter: "D", tekst: "De inlogprocedure checken — technische drempel is vaak de oorzaak.", score: 0 }
+        ]
+      },
+      {
+        id: 20,
+        competentie: "Analytisch vermogen",
+        subcompetentie: "IT-business vertaling",
+        subKey: "it_business_vertaling",
+        tekst: "Een opdrachtgever vraagt je om een \"360-graden klantoverzicht\" te realiseren. Alle klantdata moet op één plek zichtbaar zijn voor de accountmanager. Wat is je eerste stap?",
+        opties: [
+          { letter: "A", tekst: "De systemen inventariseren en IT vragen naar de bestaande architectuur.", score: 1 },
+          { letter: "B", tekst: "Meegaan met een accountmanager om te begrijpen wat hij wanneer nodig heeft en waarom.", score: 4 },
+          { letter: "C", tekst: "Een CRM-systeem evalueren dat standaard 360-graden functionaliteit biedt.", score: 1 },
+          { letter: "D", tekst: "Samen met de opdrachtgever de databronnen en prioriteit bepalen.", score: 2 }
+        ]
+      },
+
+      // ── RESULTAATGERICHTHEID: Eigenaarschap (Q21–25) ──────────
+      {
+        id: 21,
+        competentie: "Resultaatgerichtheid",
+        subcompetentie: "Eigenaarschap",
+        subKey: "eigenaarschap",
+        tekst: "Je levert een analyse op bij een klant. De klant reageert teleurgesteld: de conclusies sluiten niet aan bij wat hij verwachtte. Je bent ervan overtuigd dat je analyse correct is. Wat doe je?",
+        opties: [
+          { letter: "A", tekst: "Uitleggen waarom je analyse klopt en de onderbouwing nogmaals doorlopen.", score: 2 },
+          { letter: "B", tekst: "De analyse aanpassen zodat die beter aansluit bij wat de klant verwachtte.", score: 0 },
+          { letter: "C", tekst: "Vragen wat de klant verwacht had, onderzoeken of je informatie hebt gemist en dan het gesprek aangaan.", score: 4 },
+          { letter: "D", tekst: "De situatie escaleren naar je leidinggevende.", score: 1 }
+        ]
+      },
+      {
+        id: 22,
+        competentie: "Resultaatgerichtheid",
+        subcompetentie: "Eigenaarschap",
+        subKey: "eigenaarschap",
+        tekst: "Halverwege een project ontdek je dat een aanname in jouw plan van aanpak incorrect was. De fout is van jou. Het corrigeren kost twee weken extra. Wat doe je?",
+        opties: [
+          { letter: "A", tekst: "Zelf zo snel mogelijk oplossen zonder te melden — je lost het toch op.", score: 1 },
+          { letter: "B", tekst: "De opdrachtgever proactief informeren met de oorzaak, impact en een herstelplan.", score: 4 },
+          { letter: "C", tekst: "Wachten tot de volgende voortgangsrapportage — dan is er ook meer duidelijkheid.", score: 0 },
+          { letter: "D", tekst: "Intern afstemmen met je leidinggevende voor je naar de klant gaat.", score: 2 }
+        ]
+      },
+      {
+        id: 23,
+        competentie: "Resultaatgerichtheid",
+        subcompetentie: "Eigenaarschap",
+        subKey: "eigenaarschap",
+        tekst: "Je bent als consultant verantwoordelijk voor de oplevering van een projectfase. Een collega levert zijn deel niet op tijd, waardoor jouw fase vertraging oploopt. De opdrachtgever kijkt jou aan. Wat doe je?",
+        opties: [
+          { letter: "A", tekst: "Uitleggen dat de vertraging bij je collega ligt — dat is feitelijk correct.", score: 0 },
+          { letter: "B", tekst: "De totale verantwoordelijkheid naar buiten nemen en intern het gesprek met je collega aangaan.", score: 4 },
+          { letter: "C", tekst: "De opdrachtgever direct met je collega laten spreken.", score: 1 },
+          { letter: "D", tekst: "Je eigen deel opleveren en de vertraging van het andere deel documenteren als oorzaak bij de ander.", score: 1 }
+        ]
+      },
+      {
+        id: 24,
+        competentie: "Resultaatgerichtheid",
+        subcompetentie: "Eigenaarschap",
+        subKey: "eigenaarschap",
+        tekst: "Na een succesvolle implementatie schrijft de klant een positieve evaluatie. Een collega die een kleinere rol had, wordt ook nadrukkelijk geprezen. Jij weet dat jij het grootste deel van het werk hebt gedaan. Wat doe je?",
+        opties: [
+          { letter: "A", tekst: "Je eigen bijdrage corrigeren bij je leidinggevende zodat die een realistisch beeld heeft.", score: 2 },
+          { letter: "B", tekst: "In een evaluatiegesprek ieders bijdrage concreet en eerlijk benoemen.", score: 4 },
+          { letter: "C", tekst: "Loslaten — erkenning is bijzaak, het resultaat telt.", score: 1 },
+          { letter: "D", tekst: "Niets zeggen en de volgende keer meer zichtbaarheid pakken.", score: 0 }
+        ]
+      },
+      {
+        id: 25,
+        competentie: "Resultaatgerichtheid",
+        subcompetentie: "Eigenaarschap",
+        subKey: "eigenaarschap",
+        tekst: "Een project dat jij trekt dreigt te mislukken. De klant is ontevreden, de planning is niet haalbaar en het team heeft weinig vertrouwen meer. Jij hebt de situatie niet veroorzaakt — je bent drie maanden geleden ingestapt. Wat doe je?",
+        opties: [
+          { letter: "A", tekst: "Documenteren wat er voor jouw instap fout ging zodat je eigen rol helder is.", score: 0 },
+          { letter: "B", tekst: "Intern bespreken of stoppen of herschalen een betere optie is.", score: 2 },
+          { letter: "C", tekst: "Volledig eigenaarschap nemen, een reset organiseren met de klant en een eerlijk herstelscenario presenteren.", score: 4 },
+          { letter: "D", tekst: "Je leidinggevende de klantrelatie laten overnemen.", score: 1 }
+        ]
+      },
+
+      // ── RESULTAATGERICHTHEID: Klantimpact (Q26–30) ────────────
+      {
+        id: 26,
+        competentie: "Resultaatgerichtheid",
+        subcompetentie: "Klantimpact",
+        subKey: "klantimpact",
+        tekst: "Je rondt een project af binnen tijd en budget. Drie maanden later hoor je dat de oplossing nauwelijks gebruikt wordt. Wat reflecteer je hierop?",
+        opties: [
+          { letter: "A", tekst: "Het project was succesvol — adoptie is de verantwoordelijkheid van de klant, niet van jou.", score: 0 },
+          { letter: "B", tekst: "Je had change management beter moeten inbedden in het project.", score: 2 },
+          { letter: "C", tekst: "Je had de werkpraktijk van gebruikers beter moeten toetsen voor de bouw.", score: 2 },
+          { letter: "D", tekst: "Zowel de werkpraktijk als change management hadden als succescriterium moeten gelden.", score: 4 }
+        ]
+      },
+      {
+        id: 27,
+        competentie: "Resultaatgerichtheid",
+        subcompetentie: "Klantimpact",
+        subKey: "klantimpact",
+        tekst: "Een opdrachtgever vraagt je om een tussenrapportage te schrijven voor zijn directie en vraagt om een \"positieve presentatie van de voortgang\". De werkelijkheid is dat het project op twee punten achterloopt. Wat doe je?",
+        opties: [
+          { letter: "A", tekst: "De rapportage schrijven zoals gevraagd — de opdrachtgever bepaalt de toon.", score: 0 },
+          { letter: "B", tekst: "Met de opdrachtgever bespreken waarom eerlijk rapporteren in zijn eigen belang is.", score: 4 },
+          { letter: "C", tekst: "Een neutrale rapportage schrijven zonder de achterstanden expliciet te benoemen.", score: 1 },
+          { letter: "D", tekst: "Weigeren als de rapportage niet accuraat kan zijn.", score: 2 }
+        ]
+      },
+      {
+        id: 28,
+        competentie: "Resultaatgerichtheid",
+        subcompetentie: "Klantimpact",
+        subKey: "klantimpact",
+        tekst: "Je adviseert een klant om een nieuw systeem te implementeren. Halverwege kom je tot de conclusie dat aanpassing van het bestaande systeem goedkoper en effectiever zou zijn. Wat doe je?",
+        opties: [
+          { letter: "A", tekst: "De implementatie afmaken — de beslissing is genomen en omdraaien kost te veel.", score: 0 },
+          { letter: "B", tekst: "Het nieuwe inzicht bespreken met de klant zodat die een geïnformeerde keuze kan maken.", score: 4 },
+          { letter: "C", tekst: "Het inzicht documenteren maar doorgaan — de klant heeft de opdracht gegeven.", score: 1 },
+          { letter: "D", tekst: "Intern bespreken en wachten op instructies voor je naar de klant gaat.", score: 1 }
+        ]
+      },
+      {
+        id: 29,
+        competentie: "Resultaatgerichtheid",
+        subcompetentie: "Klantimpact",
+        subKey: "klantimpact",
+        tekst: "Na een succesvolle livegang vraagt de klant je om nog twee maanden te blijven \"voor de zekerheid\". Je ziet dat het team volledig zelfstandig kan werken. Wat doe je?",
+        opties: [
+          { letter: "A", tekst: "Blijven — de klant vraagt erom en de omzet is welkom.", score: 0 },
+          { letter: "B", tekst: "Eerlijk aangeven dat extra aanwezigheid geen waarde toevoegt en het team klaar is.", score: 4 },
+          { letter: "C", tekst: "Één maand blijven en dan evalueren of verdere aanwezigheid nog nodig is.", score: 2 },
+          { letter: "D", tekst: "Intern bespreken als commerciële beslissing.", score: 1 }
+        ]
+      },
+      {
+        id: 30,
+        competentie: "Resultaatgerichtheid",
+        subcompetentie: "Klantimpact",
+        subKey: "klantimpact",
+        tekst: "Je werkt al anderhalf jaar bij een klant. Het project is technisch geslaagd maar de beoogde 30% kostenbesparing wordt niet gehaald. De opdracht loopt nog drie maanden. Wat doe je?",
+        opties: [
+          { letter: "A", tekst: "De resterende deliverables opleveren en het project netjes afsluiten.", score: 1 },
+          { letter: "B", tekst: "Een gesprek initiëren over de kloof en de laatste drie maanden bewust inzetten om de besparing alsnog dichterbij te brengen.", score: 4 },
+          { letter: "C", tekst: "Een eindevaluatie schrijven met oorzakenanalyse.", score: 2 },
+          { letter: "D", tekst: "Intern een vervolgtraject bespreken om de besparing te realiseren.", score: 1 }
+        ]
+      },
+
+      // ── RESULTAATGERICHTHEID: Prioritering onder druk (Q31–35)
+      {
+        id: 31,
+        competentie: "Resultaatgerichtheid",
+        subcompetentie: "Prioritering onder druk",
+        subKey: "prioritering_onder_druk",
+        tekst: "Je hebt drie deadlines op dezelfde dag: een klantpresentatie, een interne voortgangsrapportage en een offerte voor een nieuwe opdracht. Je hebt tijd voor twee. Wat doe je?",
+        opties: [
+          { letter: "A", tekst: "De nacht doorwerken zodat alle drie af zijn.", score: 1 },
+          { letter: "B", tekst: "Alle drie half afleveren zodat niemand met lege handen staat.", score: 0 },
+          { letter: "C", tekst: "De taak met de hoogste externe consequentie bepalen en de derde proactief communiceren.", score: 4 },
+          { letter: "D", tekst: "Je leidinggevende laten beslissen welke twee je oppakt.", score: 2 }
+        ]
+      },
+      {
+        id: 32,
+        competentie: "Resultaatgerichtheid",
+        subcompetentie: "Prioritering onder druk",
+        subKey: "prioritering_onder_druk",
+        tekst: "Je werkt aan een analyse die volgende week af moet zijn. Vandaag belt een klant met een urgent probleem dat niet in jouw opdracht valt, maar dat je binnen een uur kunt oplossen. Wat doe je?",
+        opties: [
+          { letter: "A", tekst: "Direct helpen — klanttevredenheid gaat altijd voor.", score: 2 },
+          { letter: "B", tekst: "Doorverwijzen naar de juiste persoon binnen het team.", score: 1 },
+          { letter: "C", tekst: "Nu helpen én daarna structureel adresseren hoe dit soort verzoeken in het vervolg belegd is.", score: 4 },
+          { letter: "D", tekst: "Later oppakken als je huidige werk af is.", score: 0 }
+        ]
+      },
+      {
+        id: 33,
+        competentie: "Resultaatgerichtheid",
+        subcompetentie: "Prioritering onder druk",
+        subKey: "prioritering_onder_druk",
+        tekst: "Je leidinggevende vraagt je om een spoedpresentatie te verzorgen voor een potentiële nieuwe klant — morgen, twee uur voorbereiding. Je analyse is over vier dagen af en elke dag vertraging heeft impact op de lopende klant. Wat doe je?",
+        opties: [
+          { letter: "A", tekst: "Ja zeggen en vanavond doorwerken om beide te halen.", score: 1 },
+          { letter: "B", tekst: "De situatie voorleggen met de concrete consequentie voor de lopende klant en je leidinggevende laten beslissen.", score: 4 },
+          { letter: "C", tekst: "Nee zeggen — de lopende klant heeft prioriteit.", score: 2 },
+          { letter: "D", tekst: "De presentatie doen en de lopende klant geruststellen met een positief bericht.", score: 0 }
+        ]
+      },
+      {
+        id: 34,
+        competentie: "Resultaatgerichtheid",
+        subcompetentie: "Prioritering onder druk",
+        subKey: "prioritering_onder_druk",
+        tekst: "Tijdens een implementatieproject komen er dagelijks nieuwe wensen en wijzigingen van gebruikers. Het team raakt overbelast. De opleverdatum staat vast. Wat doe je?",
+        opties: [
+          { letter: "A", tekst: "De wensen zoveel mogelijk verwerken — gebruikersbetrokkenheid is waardevol.", score: 0 },
+          { letter: "B", tekst: "Een formeel wijzigingsproces instellen met een heldere impact- en prioriteringsprocedure.", score: 4 },
+          { letter: "C", tekst: "De opleverdatum bespreken met de opdrachtgever.", score: 2 },
+          { letter: "D", tekst: "Zelf filteren welke wensen erin gaan zonder dat expliciet te communiceren.", score: 1 }
+        ]
+      },
+      {
+        id: 35,
+        competentie: "Resultaatgerichtheid",
+        subcompetentie: "Prioritering onder druk",
+        subKey: "prioritering_onder_druk",
+        tekst: "Je bent verantwoordelijk voor drie klanttrajecten. Bij elk is er op dit moment een acuut probleem. Je kunt vandaag maar bij één zijn. Klant A: escalatie eindgebruiker. Klant B: stuurgroep dreigt scope te wijzigen. Klant C: technisch probleem blokkeert livegang volgende week. Waar ga je heen?",
+        opties: [
+          { letter: "A", tekst: "Klant A — een escalerende eindgebruiker schaadt de relatie het meest.", score: 1 },
+          { letter: "B", tekst: "Klant B — scopewijzigingen hebben de grootste strategische impact.", score: 2 },
+          { letter: "C", tekst: "Klant C — een geblokkeerde livegang heeft de hardste deadline en de meest onomkeerbare consequentie.", score: 4 },
+          { letter: "D", tekst: "Collega's sturen naar de drie klanten en zelf coördineren op afstand.", score: 1 }
+        ]
+      },
+
+      // ── RESULTAATGERICHTHEID: Doorzettingsvermogen (Q36–40) ───
+      {
+        id: 36,
+        competentie: "Resultaatgerichtheid",
+        subcompetentie: "Doorzettingsvermogen",
+        subKey: "doorzettingsvermogen",
+        tekst: "Een stuurgroep besluit om een maatregel die jij als cruciaal ziet voor projectsucces, niet door te voeren. Je onderbouwing was helder maar de politieke weerstand was te groot. Wat doe je?",
+        opties: [
+          { letter: "A", tekst: "Het besluit accepteren en loyaal uitvoeren.", score: 1 },
+          { letter: "B", tekst: "De risico's vastleggen, een alternatieve route zoeken en het opnieuw inbrengen als de kans zich voordoet.", score: 4 },
+          { letter: "C", tekst: "Escaleren buiten de stuurgroep om.", score: 2 },
+          { letter: "D", tekst: "Zelf je aanpak aanpassen zonder te communiceren wat je doet.", score: 0 }
+        ]
+      },
+      {
+        id: 37,
+        competentie: "Resultaatgerichtheid",
+        subcompetentie: "Doorzettingsvermogen",
+        subKey: "doorzettingsvermogen",
+        tekst: "Je begeleidt een verandertraject. Na zes maanden is de weerstand bij medewerkers groter dan verwacht. De lijnmanagers geven weinig steun. De opdrachtgever begint te twijfelen aan de aanpak. Wat doe je?",
+        opties: [
+          { letter: "A", tekst: "De scope beperken — een kleiner succes is beter dan een mislukt groot project.", score: 1 },
+          { letter: "B", tekst: "De weerstand analyseren, open bespreken wat er speelt en de aanpak bijstellen met het einddoel intact.", score: 4 },
+          { letter: "C", tekst: "De communicatie intensiveren — meer uitleg lost weerstand op.", score: 1 },
+          { letter: "D", tekst: "De lijnmanagers formeel verantwoordelijk stellen voor adoptie.", score: 2 }
+        ]
+      },
+      {
+        id: 38,
+        competentie: "Resultaatgerichtheid",
+        subcompetentie: "Doorzettingsvermogen",
+        subKey: "doorzettingsvermogen",
+        tekst: "Een IT-leverancier levert herhaaldelijk te laat op. Escaleren heeft al tweemaal niets opgeleverd. Wat doe je?",
+        opties: [
+          { letter: "A", tekst: "De planning aanpassen op het ritme van de leverancier.", score: 0 },
+          { letter: "B", tekst: "De vertragingen documenteren en wachten op de contractuele einddatum.", score: 1 },
+          { letter: "C", tekst: "Analyseren waarom de escalaties niet werkten, een andere aanpak proberen én een alternatief scenario voorbereiden.", score: 4 },
+          { letter: "D", tekst: "Adviseren om de leverancier te vervangen.", score: 2 }
+        ]
+      },
+      {
+        id: 39,
+        competentie: "Resultaatgerichtheid",
+        subcompetentie: "Doorzettingsvermogen",
+        subKey: "doorzettingsvermogen",
+        tekst: "Je werkt aan een adviesrapport dat ingaat tegen de bestaande werkwijze van een invloedrijke afdeling. De afdelingsmanager oefent druk uit om je conclusies te verzachten. Jouw analyse is solide. Wat doe je?",
+        opties: [
+          { letter: "A", tekst: "Je conclusies verzachten — een gedragen advies is uiteindelijk effectiever.", score: 0 },
+          { letter: "B", tekst: "Je conclusies handhaven, inhoudelijke bezwaren serieus beoordelen en politieke druk niet honoreren.", score: 4 },
+          { letter: "C", tekst: "De situatie voorleggen aan de opdrachtgever en rugdekking vragen.", score: 2 },
+          { letter: "D", tekst: "Twee versies schrijven: intern volledig, extern verzacht.", score: 1 }
+        ]
+      },
+      {
+        id: 40,
+        competentie: "Resultaatgerichtheid",
+        subcompetentie: "Doorzettingsvermogen",
+        subKey: "doorzettingsvermogen",
+        tekst: "Je trekt een digitaliseringsproject bij een overheidsinstelling. Na tien maanden is de organisatie vermoeid, de politieke steun is afgenomen en er zijn drie directeuren gewisseld. Het einddoel is nog steeds haalbaar, maar vraagt nog zes maanden. De nieuwe directeur vraagt je openlijk: \"Is het de moeite waard om door te gaan?\" Wat antwoord je?",
+        opties: [
+          { letter: "A", tekst: "Je bent te ver om te stoppen — de sunk cost rechtvaardigt doorgaan.", score: 0 },
+          { letter: "B", tekst: "Een eerlijke analyse geven: wat is bereikt, wat resteert, wat kost stoppen versus doorgaan — inclusief jouw eigen aanbeveling.", score: 4 },
+          { letter: "C", tekst: "De analyse leveren en de directeur zelf laten beslissen.", score: 2 },
+          { letter: "D", tekst: "Drie maanden pas op de plaats nemen voor draagvlakherstel voor je verder gaat.", score: 1 }
+        ]
+      }
+    ];
+
+    // ═══════════════════════════════════════════════════════════════
+    // STATE
+    // ═══════════════════════════════════════════════════════════════
+    let huidigIndex = 0;
+    let antwoorden  = new Array(VRAGEN.length).fill(null); // index van gekozen optie
+
+    // ═══════════════════════════════════════════════════════════════
+    // ROUTER
+    // ═══════════════════════════════════════════════════════════════
     function router() {
       const hash = window.location.hash;
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
 
       if (hash === '#hr') {
         document.getElementById('page-hr-placeholder').classList.add('active');
+      } else if (hash === '#vragen') {
+        document.getElementById('page-vragen').classList.add('active');
+        renderVraag(huidigIndex);
+      } else if (hash === '#resultaten') {
+        document.getElementById('page-resultaten-placeholder').classList.add('active');
       } else {
         document.getElementById('page-start').classList.add('active');
       }
@@ -329,11 +1009,13 @@
     window.addEventListener('hashchange', router);
     window.addEventListener('load', router);
 
-    // ── START ────────────────────────────────────────────────────
+    // ═══════════════════════════════════════════════════════════════
+    // START
+    // ═══════════════════════════════════════════════════════════════
     function startAssessment() {
-      const input = document.getElementById('kandidaat-naam');
+      const input   = document.getElementById('kandidaat-naam');
       const errorEl = document.getElementById('naam-error');
-      const naam = input.value.trim();
+      const naam    = input.value.trim();
 
       if (!naam) {
         input.classList.add('error');
@@ -345,23 +1027,98 @@
       input.classList.remove('error');
       errorEl.classList.remove('visible');
 
-      // Sla naam op voor gebruik in latere fases
       sessionStorage.setItem('bb_naam', naam);
+      huidigIndex = 0;
+      antwoorden  = new Array(VRAGEN.length).fill(null);
 
-      // Navigeer naar vragenflow (komt in fase 2)
-      alert('Fase 2 komt eraan! Naam opgeslagen: ' + naam);
+      window.location.hash = '#vragen';
     }
 
-    // Verwijder error styling bij typen
     document.getElementById('kandidaat-naam').addEventListener('input', function () {
       this.classList.remove('error');
       document.getElementById('naam-error').classList.remove('visible');
     });
 
-    // Enter-toets op naam-veld
     document.getElementById('kandidaat-naam').addEventListener('keydown', function (e) {
       if (e.key === 'Enter') startAssessment();
     });
+
+    // ═══════════════════════════════════════════════════════════════
+    // VRAGENFLOW
+    // ═══════════════════════════════════════════════════════════════
+    function renderVraag(index) {
+      const vraag  = VRAGEN[index];
+      const totaal = VRAGEN.length;
+      const nummer = index + 1;
+      const pct    = Math.round((nummer - 1) / totaal * 100);
+
+      // Voortgang
+      document.getElementById('progress-label').textContent = `Vraag ${nummer} van ${totaal}`;
+      document.getElementById('progress-fill').style.width  = pct + '%';
+      document.getElementById('progress-pct').textContent   = pct + '%';
+
+      // Labels
+      document.getElementById('vraag-competentie').textContent    = vraag.competentie;
+      document.getElementById('vraag-subcompetentie').textContent = vraag.subcompetentie;
+
+      // Tekst
+      document.getElementById('vraag-tekst').textContent = vraag.tekst;
+
+      // Opties renderen
+      const lijst = document.getElementById('opties-lijst');
+      lijst.innerHTML = '';
+      vraag.opties.forEach((optie, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'optie-blok' + (antwoorden[index] === i ? ' geselecteerd' : '');
+        btn.innerHTML = `
+          <span class="optie-letter">${optie.letter}</span>
+          <span class="optie-tekst">${optie.tekst}</span>
+        `;
+        btn.addEventListener('click', () => selecteerOptie(index, i));
+        lijst.appendChild(btn);
+      });
+
+      // Knoppen
+      document.getElementById('btn-vorige').disabled   = index === 0;
+      document.getElementById('btn-volgende').disabled = antwoorden[index] === null;
+
+      // Laatste vraag: knoplabel aanpassen
+      const btnVolgende = document.getElementById('btn-volgende');
+      btnVolgende.textContent = index === totaal - 1 ? 'Resultaten bekijken →' : 'Volgende vraag →';
+    }
+
+    function selecteerOptie(vraagIndex, optieIndex) {
+      antwoorden[vraagIndex] = optieIndex;
+
+      // Selectiestijl updaten
+      document.querySelectorAll('.optie-blok').forEach((btn, i) => {
+        btn.classList.toggle('geselecteerd', i === optieIndex);
+      });
+
+      // Volgende-knop activeren
+      document.getElementById('btn-volgende').disabled = false;
+    }
+
+    function vorigeVraag() {
+      if (huidigIndex > 0) {
+        huidigIndex--;
+        renderVraag(huidigIndex);
+        window.scrollTo(0, 0);
+      }
+    }
+
+    function volgendeVraag() {
+      if (antwoorden[huidigIndex] === null) return;
+
+      if (huidigIndex < VRAGEN.length - 1) {
+        huidigIndex++;
+        renderVraag(huidigIndex);
+        window.scrollTo(0, 0);
+      } else {
+        // Klaar — naar resultaten (fase 3)
+        window.location.hash = '#resultaten';
+      }
+    }
   </script>
 </body>
 </html>
