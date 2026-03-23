@@ -220,6 +220,21 @@
       text-align: right;
     }
 
+    .timer-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--subtekst);
+      border-left: 1px solid var(--border);
+      padding-left: 16px;
+      margin-left: 4px;
+    }
+    .timer-wrap.waarschuwing { color: var(--waarschuwing); }
+    .timer-wrap.verlopen     { color: var(--fout); }
+
     /* Vraag kaart */
     .vraag-wrap { padding: 40px 0 0; }
 
@@ -385,6 +400,18 @@
     .rode-vlag-banner p { font-size: 0.92rem; color: var(--waarschuwing); font-weight: 600; margin-bottom: 2px; }
     .rode-vlag-banner span { font-size: 0.85rem; color: var(--subtekst); }
 
+    .timeout-banner {
+      background: #FFF3EE;
+      border: 2px solid var(--fout);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      font-size: 0.9rem;
+      color: var(--fout);
+      font-weight: 600;
+    }
+    .timeout-banner span { font-weight: 400; color: var(--subtekst); display: block; margin-top: 2px; }
+
     .sectie-titel {
       font-size: 1rem;
       font-weight: 700;
@@ -449,10 +476,133 @@
     .resultaten-slot p { color: var(--subtekst); font-size: 0.95rem; line-height: 1.7; }
     .resultaten-slot strong { color: var(--blauw); }
 
-    /* ── HR PLACEHOLDER ─────────────────────────────────────────── */
-    #page-hr-placeholder { padding: 80px 0; text-align: center; }
-    #page-hr-placeholder h2 { color: var(--blauw); font-size: 1.6rem; margin-bottom: 12px; }
-    #page-hr-placeholder p { color: var(--subtekst); }
+    /* ── HR VIEW ────────────────────────────────────────────────── */
+    #page-hr { padding: 0 0 80px; }
+
+    .hr-hero {
+      background: var(--blauw);
+      color: var(--wit);
+      padding: 32px 0 28px;
+      margin-bottom: 32px;
+    }
+    .hr-hero h1 { font-size: 1.6rem; font-weight: 700; margin-bottom: 4px; }
+    .hr-hero p  { font-size: 0.9rem; opacity: 0.75; }
+
+    .hr-leeg {
+      text-align: center;
+      padding: 64px 0;
+      color: var(--subtekst);
+      font-size: 0.95rem;
+    }
+
+    /* Kandidatentabel */
+    .hr-tabel-wrap { overflow-x: auto; margin-bottom: 40px; }
+    .hr-tabel {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    .hr-tabel thead tr {
+      background: var(--lichtgrijs);
+      border-bottom: 2px solid var(--border);
+    }
+    .hr-tabel th {
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--subtekst);
+      white-space: nowrap;
+    }
+    .hr-tabel td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    .hr-tabel tbody tr { cursor: pointer; transition: filter 0.1s; }
+    .hr-tabel tbody tr:hover { filter: brightness(0.96); }
+
+    /* Rijkleuren */
+    .rij-groen { background: #F1F8F1; }
+    .rij-oranje { background: #FFFBF0; }
+    .rij-rood   { background: #FFF5F5; }
+
+    .oordeel-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 99px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .oordeel-geschikt    { background: #E8F5E9; color: #1B5E20; }
+    .oordeel-bespreekbaar{ background: #FFF8E1; color: #E65100; }
+    .oordeel-ongeschikt  { background: #FFEBEE; color: #B71C1C; }
+
+    .vlag-cel { font-size: 1.1rem; text-align: center; }
+
+    /* Scoregetal in tabel */
+    .score-getal { font-size: 1rem; font-weight: 700; color: var(--blauw); }
+
+    /* ── HR DETAIL ───────────────────────────────────────────────── */
+    .hr-detail-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .hr-detail-naam { font-size: 1.5rem; font-weight: 700; color: var(--blauw); }
+    .hr-detail-meta { font-size: 0.85rem; color: var(--subtekst); margin-top: 2px; }
+    .hr-detail-acties { display: flex; gap: 10px; }
+
+    .hr-comp-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    @media (max-width: 600px) { .hr-comp-wrap { grid-template-columns: 1fr; } }
+
+    .hr-comp-kaart {
+      background: var(--lichtgrijs);
+      border-radius: 8px;
+      padding: 20px;
+    }
+    .hr-comp-kaart .sectie-titel { margin-bottom: 8px; border: none; padding-bottom: 0; font-size: 0.78rem; }
+    .hr-comp-score { font-size: 2rem; font-weight: 700; color: var(--blauw); line-height: 1; }
+    .hr-comp-max   { font-size: 0.85rem; color: var(--subtekst); }
+
+    .hr-geschiktheid {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+    .geschikt-kaart {
+      flex: 1;
+      min-width: 160px;
+      border-radius: 8px;
+      padding: 16px 20px;
+      border: 2px solid var(--border);
+    }
+    .geschikt-kaart .niveau { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--subtekst); margin-bottom: 6px; }
+    .geschikt-kaart .verdict { font-size: 1rem; font-weight: 700; }
+    .geschikt-kaart.ja  { border-color: #2E7D32; background: #F1F8F1; }
+    .geschikt-kaart.ja .verdict  { color: #1B5E20; }
+    .geschikt-kaart.nee { border-color: var(--fout); background: #FFF5F5; }
+    .geschikt-kaart.nee .verdict { color: var(--fout); }
+
+    /* Print */
+    @media print {
+      .nav, .hr-detail-acties, .footer { display: none !important; }
+      .hr-hero { background: var(--blauw) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .page { display: block !important; }
+      #page-hr .hr-overzicht { display: none !important; }
+    }
 
     /* ── FOOTER ─────────────────────────────────────────────────── */
     .footer {
@@ -483,6 +633,7 @@
   <nav class="nav">
     <a href="#" class="nav-logo">Blue<span>Bricks</span></a>
     <span class="nav-tagline">Kandidatenassessment</span>
+    <a href="#hr" style="font-size:0.82rem;font-weight:600;color:rgba(255,255,255,0.65);text-decoration:none;letter-spacing:0.03em;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.65)'">HR</a>
   </nav>
 
   <!-- ── STARTSCHERM ───────────────────────────────────────────── -->
@@ -523,6 +674,10 @@
           <div class="progress-fill" id="progress-fill" style="width:0%"></div>
         </div>
         <span class="progress-pct" id="progress-pct">0%</span>
+        <div class="timer-wrap" id="timer-wrap">
+          <span>⏱</span>
+          <span id="timer-display">45:00</span>
+        </div>
       </div>
     </div>
 
@@ -555,6 +710,12 @@
     </div>
 
     <div class="container">
+      <!-- Tijdslimiet overschreden -->
+      <div class="timeout-banner" id="res-timeout-banner" style="display:none">
+        ⏱ Tijdslimiet van 45 minuten bereikt
+        <span>De test is automatisch afgesloten. De resultaten zijn gebaseerd op de tot dan toe gegeven antwoorden.</span>
+      </div>
+
       <!-- Rode vlag -->
       <div class="rode-vlag-banner" id="res-rode-vlag" style="display:none">
         <span class="vlag-icon">⚑</span>
@@ -583,10 +744,56 @@
   </div>
 
   <!-- ── HR PLACEHOLDER ────────────────────────────────────────── -->
-  <div id="page-hr-placeholder" class="page">
-    <div class="container">
-      <h2>HR-dashboard</h2>
-      <p>Kandidatenresultaten worden hier zichtbaar in fase 4.</p>
+  <div id="page-hr" class="page">
+    <div class="hr-hero">
+      <div class="container">
+        <h1>HR — Kandidatenoverzicht</h1>
+        <p>Alle assessmentresultaten, nieuwste bovenaan. Klik op een rij voor het volledige profiel.</p>
+      </div>
+    </div>
+
+    <!-- Overzicht -->
+    <div class="hr-overzicht container" id="hr-overzicht">
+      <div id="hr-tabel-container"></div>
+    </div>
+
+    <!-- Detail -->
+    <div class="hr-detail container" id="hr-detail" style="display:none">
+      <div class="hr-detail-header">
+        <div>
+          <div class="hr-detail-naam" id="hrd-naam"></div>
+          <div class="hr-detail-meta" id="hrd-meta"></div>
+        </div>
+        <div class="hr-detail-acties">
+          <button class="btn-secondary" onclick="window.print()">Afdrukken</button>
+          <button class="btn-secondary" onclick="toonHRoverzicht()">← Terug naar overzicht</button>
+        </div>
+      </div>
+
+      <!-- Rode vlag -->
+      <div class="rode-vlag-banner" id="hrd-rode-vlag" style="display:none">
+        <span class="vlag-icon">⚑</span>
+        <div>
+          <p>Aandachtspunt geconstateerd</p>
+          <span id="hrd-rode-vlag-tekst"></span>
+        </div>
+      </div>
+
+      <!-- Geschiktheid -->
+      <div class="sectie-titel">Geschiktheidsoordeel</div>
+      <div class="hr-geschiktheid" id="hrd-geschiktheid"></div>
+
+      <!-- Competentiescores -->
+      <div class="sectie-titel">Gewogen competentiescores</div>
+      <div class="hr-comp-wrap" id="hrd-comp-wrap"></div>
+
+      <!-- Analytisch vermogen -->
+      <div class="sectie-titel">Analytisch vermogen — subcompetenties</div>
+      <div class="subcomp-lijst" id="hrd-analytisch"></div>
+
+      <!-- Resultaatgerichtheid -->
+      <div class="sectie-titel">Resultaatgerichtheid — subcompetenties</div>
+      <div class="subcomp-lijst" id="hrd-resultaat"></div>
     </div>
   </div>
 
@@ -1151,7 +1358,8 @@
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
 
       if (hash === '#hr') {
-        document.getElementById('page-hr-placeholder').classList.add('active');
+        document.getElementById('page-hr').classList.add('active');
+        toonHRoverzicht();
       } else if (hash === '#vragen') {
         document.getElementById('page-vragen').classList.add('active');
         renderVraag(huidigIndex);
@@ -1165,6 +1373,55 @@
 
     window.addEventListener('hashchange', router);
     window.addEventListener('load', router);
+
+    // ═══════════════════════════════════════════════════════════════
+    // TIMER (45 minuten)
+    // ═══════════════════════════════════════════════════════════════
+    const TIJDSLIMIET_SEC = 45 * 60;
+    let timerInterval  = null;
+    let restSecondes   = TIJDSLIMIET_SEC;
+
+    function startTimer() {
+      restSecondes = TIJDSLIMIET_SEC;
+      updateTimerDisplay();
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(function () {
+        restSecondes--;
+        updateTimerDisplay();
+        if (restSecondes <= 0) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          tijdVoorbij();
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function updateTimerDisplay() {
+      const min = Math.floor(Math.max(restSecondes, 0) / 60);
+      const sec = Math.max(restSecondes, 0) % 60;
+      const tekst = String(min).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+      const el    = document.getElementById('timer-display');
+      const wrap  = document.getElementById('timer-wrap');
+      if (!el || !wrap) return;
+      el.textContent = tekst;
+      wrap.classList.remove('waarschuwing', 'verlopen');
+      if (restSecondes <= 0)  wrap.classList.add('verlopen');
+      else if (restSecondes <= 300) wrap.classList.add('waarschuwing'); // laatste 5 min
+    }
+
+    function tijdVoorbij() {
+      // Sla op wat er is ingevuld en stuur naar resultaten
+      berekenEnSlaOp();
+      sessionStorage.setItem('bb_timeout', '1');
+      window.location.hash = '#resultaten';
+    }
 
     // ═══════════════════════════════════════════════════════════════
     // START
@@ -1188,6 +1445,7 @@
       huidigIndex = 0;
       antwoorden  = new Array(VRAGEN.length).fill(null);
 
+      startTimer();
       window.location.hash = '#vragen';
     }
 
@@ -1272,6 +1530,7 @@
         renderVraag(huidigIndex);
         window.scrollTo(0, 0);
       } else {
+        stopTimer();
         berekenEnSlaOp();
         window.location.hash = '#resultaten';
       }
@@ -1409,6 +1668,12 @@
 
       const r = JSON.parse(raw);
 
+      // Timeout-melding tonen indien van toepassing
+      const wasTimeout = sessionStorage.getItem('bb_timeout') === '1';
+      sessionStorage.removeItem('bb_timeout');
+      const timeoutBanner = document.getElementById('res-timeout-banner');
+      if (timeoutBanner) timeoutBanner.style.display = wasTimeout ? 'block' : 'none';
+
       document.getElementById('res-naam').textContent = r.naam;
       document.getElementById('res-totaal').textContent = Math.round(r.totaal);
 
@@ -1435,6 +1700,144 @@
       ].join('');
 
       window.scrollTo(0, 0);
+    }
+
+    // ═══════════════════════════════════════════════════════════════
+    // HR — OVERZICHT
+    // ═══════════════════════════════════════════════════════════════
+
+    function hrOordeel(r) {
+      if (r.geschikt_medior) return { label: 'Geschikt medior', cls: 'oordeel-geschikt', rij: 'rij-groen' };
+      if (r.totaal >= 45)    return { label: 'Bespreekbaar',    cls: 'oordeel-bespreekbaar', rij: 'rij-oranje' };
+      return                        { label: 'Niet geschikt',   cls: 'oordeel-ongeschikt',  rij: 'rij-rood' };
+    }
+
+    function formatDatum(iso) {
+      const d = new Date(iso);
+      return d.toLocaleDateString('nl-NL', { day: '2-digit', month: '2-digit', year: 'numeric' })
+        + ' ' + d.toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function toonHRoverzicht() {
+      document.getElementById('hr-overzicht').style.display = '';
+      document.getElementById('hr-detail').style.display    = 'none';
+      window.scrollTo(0, 0);
+
+      const resultaten = JSON.parse(localStorage.getItem('bluebricks_results') || '[]');
+      const container  = document.getElementById('hr-tabel-container');
+
+      if (resultaten.length === 0) {
+        container.innerHTML = '<div class="hr-leeg">Nog geen kandidaten beschikbaar. Resultaten verschijnen hier zodra een assessment is afgerond.</div>';
+        return;
+      }
+
+      // Nieuwste bovenaan
+      const gesorteerd = [...resultaten].sort((a, b) => new Date(b.datum) - new Date(a.datum));
+
+      const rijen = gesorteerd.map(r => {
+        const o = hrOordeel(r);
+        return `
+          <tr class="${o.rij}" onclick="toonHRdetail('${r.id}')">
+            <td><strong>${escapeHtml(r.naam)}</strong></td>
+            <td>${formatDatum(r.datum)}</td>
+            <td><span class="score-getal">${Math.round(r.totaal)}</span><span style="color:var(--subtekst);font-size:0.8rem"> /100</span></td>
+            <td><span class="oordeel-badge ${o.cls}">${o.label}</span></td>
+            <td class="vlag-cel">${r.rode_vlag ? '⚑' : ''}</td>
+          </tr>`;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="hr-tabel-wrap">
+          <table class="hr-tabel">
+            <thead>
+              <tr>
+                <th>Naam</th>
+                <th>Datum</th>
+                <th>Totaalscore</th>
+                <th>Oordeel</th>
+                <th>Vlag</th>
+              </tr>
+            </thead>
+            <tbody>${rijen}</tbody>
+          </table>
+        </div>`;
+    }
+
+    // ═══════════════════════════════════════════════════════════════
+    // HR — DETAIL
+    // ═══════════════════════════════════════════════════════════════
+
+    function toonHRdetail(id) {
+      const resultaten = JSON.parse(localStorage.getItem('bluebricks_results') || '[]');
+      const r = resultaten.find(x => x.id === id);
+      if (!r) return;
+
+      document.getElementById('hr-overzicht').style.display = 'none';
+      document.getElementById('hr-detail').style.display    = '';
+      window.scrollTo(0, 0);
+
+      document.getElementById('hrd-naam').textContent = r.naam;
+      document.getElementById('hrd-meta').textContent =
+        'Assessment afgenomen op ' + formatDatum(r.datum) +
+        ' · Totaalscore: ' + Math.round(r.totaal) + '/100';
+
+      // Rode vlag
+      const vlagEl   = document.getElementById('hrd-rode-vlag');
+      const vlagTekst = document.getElementById('hrd-rode-vlag-tekst');
+      if (r.rode_vlag) {
+        const welke = [];
+        if (r.scores.probleemdiagnose < 40) welke.push('Probleemdiagnose (' + r.scores.probleemdiagnose + '/100)');
+        if (r.scores.eigenaarschap    < 40) welke.push('Eigenaarschap ('    + r.scores.eigenaarschap    + '/100)');
+        vlagTekst.textContent = 'Aandacht vereist bij: ' + welke.join(' en ') + '. Verplicht bespreken in vervolggesprek.';
+        vlagEl.style.display = 'flex';
+      } else {
+        vlagEl.style.display = 'none';
+      }
+
+      // Geschiktheid
+      const mediorKls = r.geschikt_medior ? 'ja' : 'nee';
+      const seniorKls = r.geschikt_senior ? 'ja' : 'nee';
+      document.getElementById('hrd-geschiktheid').innerHTML = `
+        <div class="geschikt-kaart ${mediorKls}">
+          <div class="niveau">Medior (3–6 jaar)</div>
+          <div class="verdict">${r.geschikt_medior ? '✓ Geschikt' : '✗ Niet geschikt'}</div>
+        </div>
+        <div class="geschikt-kaart ${seniorKls}">
+          <div class="niveau">Senior (7+ jaar)</div>
+          <div class="verdict">${r.geschikt_senior ? '✓ Geschikt' : '✗ Niet geschikt'}</div>
+        </div>`;
+
+      // Competentiescores
+      document.getElementById('hrd-comp-wrap').innerHTML = `
+        <div class="hr-comp-kaart">
+          <div class="sectie-titel">Analytisch vermogen</div>
+          <div class="hr-comp-score">${r.competentiescores.analytisch}</div>
+          <div class="hr-comp-max">van 100</div>
+        </div>
+        <div class="hr-comp-kaart">
+          <div class="sectie-titel">Resultaatgerichtheid</div>
+          <div class="hr-comp-score">${r.competentiescores.resultaatgerichtheid}</div>
+          <div class="hr-comp-max">van 100</div>
+        </div>`;
+
+      // Subcompetenties
+      document.getElementById('hrd-analytisch').innerHTML = [
+        maakSubcompRij('Probleemdiagnose',        r.scores.probleemdiagnose),
+        maakSubcompRij('IT-business vertaling',   r.scores.it_business_vertaling),
+        maakSubcompRij('Procesinzicht',           r.scores.procesinzicht),
+        maakSubcompRij('Informatiestructurering', r.scores.informatiestructurering)
+      ].join('');
+
+      document.getElementById('hrd-resultaat').innerHTML = [
+        maakSubcompRij('Eigenaarschap',           r.scores.eigenaarschap),
+        maakSubcompRij('Klantimpact',             r.scores.klantimpact),
+        maakSubcompRij('Prioritering onder druk', r.scores.prioritering_onder_druk),
+        maakSubcompRij('Doorzettingsvermogen',    r.scores.doorzettingsvermogen)
+      ].join('');
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     }
   </script>
 </body>
