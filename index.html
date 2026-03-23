@@ -322,15 +322,137 @@
       border-top: 1px solid var(--border);
     }
 
+    /* ── RESULTATEN ─────────────────────────────────────────────── */
+    #page-resultaten { padding: 0 0 80px; }
+
+    .resultaten-hero {
+      background: var(--blauw);
+      color: var(--wit);
+      padding: 48px 0 40px;
+      margin-bottom: 40px;
+    }
+    .resultaten-hero h1 {
+      font-size: 1.5rem;
+      font-weight: 400;
+      opacity: 0.85;
+      margin-bottom: 4px;
+    }
+    .resultaten-hero .naam {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 28px;
+    }
+    .totaalscore-wrap {
+      display: flex;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 8px;
+    }
+    .totaalscore-getal {
+      font-size: 4rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--oranje);
+    }
+    .totaalscore-max {
+      font-size: 1.5rem;
+      font-weight: 400;
+      opacity: 0.6;
+      padding-bottom: 6px;
+    }
+    .totaalscore-label {
+      font-size: 1rem;
+      font-weight: 600;
+      opacity: 0.9;
+      background: rgba(255,255,255,0.15);
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 99px;
+      margin-top: 8px;
+    }
+
+    .rode-vlag-banner {
+      background: #FFF3EE;
+      border: 2px solid var(--waarschuwing);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .rode-vlag-banner .vlag-icon { font-size: 1.4rem; flex-shrink: 0; }
+    .rode-vlag-banner p { font-size: 0.92rem; color: var(--waarschuwing); font-weight: 600; margin-bottom: 2px; }
+    .rode-vlag-banner span { font-size: 0.85rem; color: var(--subtekst); }
+
+    .sectie-titel {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--blauw);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .subcomp-lijst { display: flex; flex-direction: column; gap: 16px; margin-bottom: 40px; }
+
+    .subcomp-rij { background: var(--lichtgrijs); border-radius: 8px; padding: 18px 20px; }
+    .subcomp-rij-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .subcomp-naam { font-size: 0.9rem; font-weight: 600; color: var(--blauw); }
+    .subcomp-score-wrap { display: flex; align-items: center; gap: 10px; }
+    .subcomp-score-getal { font-size: 1.1rem; font-weight: 700; color: var(--blauw); }
+
+    .niveau-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 99px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .niveau-uitzonderlijk { background: #E8F5E9; color: #1B5E20; }
+    .niveau-sterk         { background: #E3F2FD; color: #0D47A1; }
+    .niveau-solide        { background: #FFF8E1; color: #E65100; }
+    .niveau-ontwikkeling  { background: #FFF3E0; color: #BF360C; }
+    .niveau-onvoldoende   { background: #FFEBEE; color: #B71C1C; }
+
+    .subcomp-balk-track {
+      height: 6px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .subcomp-balk-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.6s ease;
+    }
+    .balk-uitzonderlijk { background: #2E7D32; }
+    .balk-sterk         { background: #1565C0; }
+    .balk-solide        { background: #F57C00; }
+    .balk-ontwikkeling  { background: #E64A19; }
+    .balk-onvoldoende   { background: #C62828; }
+
+    .resultaten-slot {
+      background: var(--lichtgrijs);
+      border-radius: 8px;
+      padding: 28px 24px;
+      text-align: center;
+    }
+    .resultaten-slot p { color: var(--subtekst); font-size: 0.95rem; line-height: 1.7; }
+    .resultaten-slot strong { color: var(--blauw); }
+
     /* ── HR PLACEHOLDER ─────────────────────────────────────────── */
     #page-hr-placeholder { padding: 80px 0; text-align: center; }
     #page-hr-placeholder h2 { color: var(--blauw); font-size: 1.6rem; margin-bottom: 12px; }
     #page-hr-placeholder p { color: var(--subtekst); }
-
-    /* ── RESULTATEN PLACEHOLDER ─────────────────────────────────── */
-    #page-resultaten-placeholder { padding: 80px 0; text-align: center; }
-    #page-resultaten-placeholder h2 { color: var(--blauw); font-size: 1.6rem; margin-bottom: 12px; }
-    #page-resultaten-placeholder p { color: var(--subtekst); }
 
     /* ── FOOTER ─────────────────────────────────────────────────── */
     .footer {
@@ -418,11 +540,45 @@
     </div>
   </div>
 
-  <!-- ── RESULTATEN PLACEHOLDER ────────────────────────────────── -->
-  <div id="page-resultaten-placeholder" class="page">
+  <!-- ── KANDIDAAT RESULTATEN ──────────────────────────────────── -->
+  <div id="page-resultaten" class="page">
+    <div class="resultaten-hero">
+      <div class="container">
+        <h1>Resultaten van</h1>
+        <div class="naam" id="res-naam"></div>
+        <div class="totaalscore-wrap">
+          <span class="totaalscore-getal" id="res-totaal">—</span>
+          <span class="totaalscore-max">/ 100</span>
+        </div>
+        <div class="totaalscore-label" id="res-totaal-label"></div>
+      </div>
+    </div>
+
     <div class="container">
-      <h2>Resultaten worden berekend...</h2>
-      <p>Scoringslogica en resultatenscherm komen in fase 3.</p>
+      <!-- Rode vlag -->
+      <div class="rode-vlag-banner" id="res-rode-vlag" style="display:none">
+        <span class="vlag-icon">⚑</span>
+        <div>
+          <p>Aandachtspunt geconstateerd</p>
+          <span>Een onderdeel van dit assessment wordt nader besproken in het vervolggesprek met Blue Bricks.</span>
+        </div>
+      </div>
+
+      <!-- Analytisch vermogen -->
+      <div class="sectie-titel">Analytisch vermogen</div>
+      <div class="subcomp-lijst" id="res-analytisch"></div>
+
+      <!-- Resultaatgerichtheid -->
+      <div class="sectie-titel">Resultaatgerichtheid</div>
+      <div class="subcomp-lijst" id="res-resultaat"></div>
+
+      <!-- Slottekst -->
+      <div class="resultaten-slot">
+        <p>
+          <strong>Goed gedaan.</strong><br>
+          Bedankt voor het invullen van het Blue Bricks assessment. We nemen snel contact met je op over de volgende stap.
+        </p>
+      </div>
     </div>
   </div>
 
@@ -1000,7 +1156,8 @@
         document.getElementById('page-vragen').classList.add('active');
         renderVraag(huidigIndex);
       } else if (hash === '#resultaten') {
-        document.getElementById('page-resultaten-placeholder').classList.add('active');
+        document.getElementById('page-resultaten').classList.add('active');
+        toonResultaten();
       } else {
         document.getElementById('page-start').classList.add('active');
       }
@@ -1115,9 +1272,169 @@
         renderVraag(huidigIndex);
         window.scrollTo(0, 0);
       } else {
-        // Klaar — naar resultaten (fase 3)
+        berekenEnSlaOp();
         window.location.hash = '#resultaten';
       }
+    }
+
+    // ═══════════════════════════════════════════════════════════════
+    // SCORINGSLOGICA
+    // ═══════════════════════════════════════════════════════════════
+
+    const SUBCOMP_KEYS = [
+      'probleemdiagnose',
+      'informatiestructurering',
+      'procesinzicht',
+      'it_business_vertaling',
+      'eigenaarschap',
+      'klantimpact',
+      'prioritering_onder_druk',
+      'doorzettingsvermogen'
+    ];
+
+    function berekenScores() {
+      // Punten per subcompetentie optellen
+      const punten = {};
+      SUBCOMP_KEYS.forEach(k => punten[k] = 0);
+
+      VRAGEN.forEach((vraag, i) => {
+        const gekozen = antwoorden[i];
+        if (gekozen !== null) {
+          punten[vraag.subKey] += vraag.opties[gekozen].score;
+        }
+      });
+
+      // Subcompetentiescores (0–100)
+      const scores = {};
+      SUBCOMP_KEYS.forEach(k => {
+        scores[k] = Math.round((punten[k] / 20) * 100);
+      });
+
+      // Gewogen competentiescores
+      const analytisch = (
+        scores.probleemdiagnose       * 0.35 +
+        scores.it_business_vertaling  * 0.30 +
+        scores.procesinzicht          * 0.20 +
+        scores.informatiestructurering * 0.15
+      );
+
+      const resultaatgerichtheid = (
+        scores.eigenaarschap          * 0.35 +
+        scores.klantimpact            * 0.30 +
+        scores.prioritering_onder_druk * 0.20 +
+        scores.doorzettingsvermogen   * 0.15
+      );
+
+      const totaal = (analytisch + resultaatgerichtheid) / 2;
+
+      // Drempelwaarden
+      const minSubcomp = Math.min(...Object.values(scores));
+      const geschikt_medior = totaal >= 60 && minSubcomp >= 45;
+      const geschikt_senior = totaal >= 75 && minSubcomp >= 55;
+
+      // Rode vlag
+      const rode_vlag = scores.probleemdiagnose < 40 || scores.eigenaarschap < 40;
+
+      return {
+        scores,
+        competentiescores: {
+          analytisch: Math.round(analytisch * 10) / 10,
+          resultaatgerichtheid: Math.round(resultaatgerichtheid * 10) / 10
+        },
+        totaal: Math.round(totaal * 10) / 10,
+        rode_vlag,
+        geschikt_medior,
+        geschikt_senior
+      };
+    }
+
+    function berekenEnSlaOp() {
+      const naam   = sessionStorage.getItem('bb_naam') || 'Kandidaat';
+      const result = berekenScores();
+
+      const record = {
+        id:     crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36),
+        naam,
+        datum:  new Date().toISOString(),
+        antwoorden: antwoorden.map((i, qi) => i !== null ? VRAGEN[qi].opties[i].score : 0),
+        scores: result.scores,
+        competentiescores: result.competentiescores,
+        totaal: result.totaal,
+        rode_vlag: result.rode_vlag,
+        geschikt_medior: result.geschikt_medior,
+        geschikt_senior: result.geschikt_senior
+      };
+
+      // Opslaan in localStorage
+      const bestaand = JSON.parse(localStorage.getItem('bluebricks_results') || '[]');
+      bestaand.push(record);
+      localStorage.setItem('bluebricks_results', JSON.stringify(bestaand));
+
+      // Bewaar ook voor de huidige sessie (zodat toonResultaten het kan lezen)
+      sessionStorage.setItem('bb_laatste', JSON.stringify(record));
+    }
+
+    // ═══════════════════════════════════════════════════════════════
+    // RESULTATENSCHERM
+    // ═══════════════════════════════════════════════════════════════
+
+    function niveauInfo(score) {
+      if (score >= 85) return { label: 'Uitzonderlijk', cls: 'uitzonderlijk' };
+      if (score >= 70) return { label: 'Sterk',         cls: 'sterk' };
+      if (score >= 55) return { label: 'Solide',        cls: 'solide' };
+      if (score >= 40) return { label: 'Ontwikkeling nodig', cls: 'ontwikkeling' };
+      return               { label: 'Onvoldoende',      cls: 'onvoldoende' };
+    }
+
+    function maakSubcompRij(naam, score) {
+      const info = niveauInfo(score);
+      return `
+        <div class="subcomp-rij">
+          <div class="subcomp-rij-header">
+            <span class="subcomp-naam">${naam}</span>
+            <div class="subcomp-score-wrap">
+              <span class="subcomp-score-getal">${score}</span>
+              <span class="niveau-badge niveau-${info.cls}">${info.label}</span>
+            </div>
+          </div>
+          <div class="subcomp-balk-track">
+            <div class="subcomp-balk-fill balk-${info.cls}" style="width:${score}%"></div>
+          </div>
+        </div>`;
+    }
+
+    function toonResultaten() {
+      const raw = sessionStorage.getItem('bb_laatste');
+      if (!raw) return; // geen data (bijv. directe URL-navigatie)
+
+      const r = JSON.parse(raw);
+
+      document.getElementById('res-naam').textContent = r.naam;
+      document.getElementById('res-totaal').textContent = Math.round(r.totaal);
+
+      const totaalInfo = niveauInfo(r.totaal);
+      document.getElementById('res-totaal-label').textContent = totaalInfo.label;
+
+      // Rode vlag
+      document.getElementById('res-rode-vlag').style.display = r.rode_vlag ? 'flex' : 'none';
+
+      // Analytisch vermogen subcompetenties
+      document.getElementById('res-analytisch').innerHTML = [
+        maakSubcompRij('Probleemdiagnose',        r.scores.probleemdiagnose),
+        maakSubcompRij('IT-business vertaling',   r.scores.it_business_vertaling),
+        maakSubcompRij('Procesinzicht',           r.scores.procesinzicht),
+        maakSubcompRij('Informatiestructurering', r.scores.informatiestructurering)
+      ].join('');
+
+      // Resultaatgerichtheid subcompetenties
+      document.getElementById('res-resultaat').innerHTML = [
+        maakSubcompRij('Eigenaarschap',           r.scores.eigenaarschap),
+        maakSubcompRij('Klantimpact',             r.scores.klantimpact),
+        maakSubcompRij('Prioritering onder druk', r.scores.prioritering_onder_druk),
+        maakSubcompRij('Doorzettingsvermogen',    r.scores.doorzettingsvermogen)
+      ].join('');
+
+      window.scrollTo(0, 0);
     }
   </script>
 </body>
