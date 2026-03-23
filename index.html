@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blue Bricks — Kandidatenassessment</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ── CSS VARIABLES ──────────────────────────────────────────── */
+    :root {
+      --blauw:        #1B3A6B;
+      --blauw-mid:    #2952A3;
+      --oranje:       #E8570A;
+      --oranje-hover: #C94A08;
+      --wit:          #FFFFFF;
+      --lichtgrijs:   #F5F5F5;
+      --tekst:        #1A1A1A;
+      --subtekst:     #555555;
+      --border:       #E0E0E0;
+      --succes:       #2E7D32;
+      --waarschuwing: #E65100;
+      --fout:         #C62828;
+    }
+
+    /* ── RESET & BASE ───────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--tekst);
+      background: var(--wit);
+    }
+
+    /* ── NAVIGATIEBALK ──────────────────────────────────────────── */
+    .nav {
+      background: var(--blauw);
+      color: var(--wit);
+      padding: 16px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--wit);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+
+    .nav-logo span {
+      color: var(--oranje);
+    }
+
+    .nav-tagline {
+      font-size: 0.8rem;
+      opacity: 0.7;
+      font-weight: 400;
+    }
+
+    /* ── BUTTONS ────────────────────────────────────────────────── */
+    .btn-primary {
+      background: var(--oranje);
+      color: var(--wit);
+      border: none;
+      border-radius: 4px;
+      padding: 12px 28px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-primary:hover { background: var(--oranje-hover); }
+    .btn-primary:disabled {
+      background: var(--border);
+      color: var(--subtekst);
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: var(--wit);
+      color: var(--blauw);
+      border: 2px solid var(--blauw);
+      border-radius: 4px;
+      padding: 12px 28px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .btn-secondary:hover {
+      background: var(--blauw);
+      color: var(--wit);
+    }
+
+    /* ── LAYOUT ─────────────────────────────────────────────────── */
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .page {
+      display: none;
+      min-height: calc(100vh - 70px);
+    }
+    .page.active { display: block; }
+
+    /* ── STARTSCHERM ────────────────────────────────────────────── */
+    #page-start {
+      padding: 64px 0 80px;
+    }
+
+    .start-header {
+      margin-bottom: 40px;
+    }
+
+    .start-badge {
+      display: inline-block;
+      background: var(--lichtgrijs);
+      color: var(--blauw);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 99px;
+      margin-bottom: 20px;
+    }
+
+    .start-header h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--blauw);
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+
+    .start-header p {
+      font-size: 1.05rem;
+      color: var(--subtekst);
+      max-width: 560px;
+    }
+
+    .start-info {
+      display: flex;
+      gap: 32px;
+      margin: 32px 0 40px;
+    }
+
+    .start-info-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--subtekst);
+    }
+
+    .start-info-item .icon {
+      width: 36px;
+      height: 36px;
+      background: var(--lichtgrijs);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .start-form {
+      background: var(--lichtgrijs);
+      border-radius: 8px;
+      padding: 36px;
+      max-width: 480px;
+    }
+
+    .start-form label {
+      display: block;
+      font-weight: 600;
+      color: var(--blauw);
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .start-form input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid var(--border);
+      border-radius: 4px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      color: var(--tekst);
+      background: var(--wit);
+      transition: border-color 0.15s;
+      margin-bottom: 24px;
+    }
+
+    .start-form input:focus {
+      outline: none;
+      border-color: var(--blauw);
+    }
+
+    .start-form input.error {
+      border-color: var(--fout);
+    }
+
+    .error-msg {
+      font-size: 0.85rem;
+      color: var(--fout);
+      margin-top: -18px;
+      margin-bottom: 20px;
+      display: none;
+    }
+    .error-msg.visible { display: block; }
+
+    /* ── HR PLACEHOLDER ─────────────────────────────────────────── */
+    #page-hr-placeholder {
+      padding: 80px 0;
+      text-align: center;
+    }
+
+    #page-hr-placeholder h2 {
+      color: var(--blauw);
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+    }
+
+    #page-hr-placeholder p {
+      color: var(--subtekst);
+    }
+
+    /* ── FOOTER ─────────────────────────────────────────────────── */
+    .footer {
+      background: var(--lichtgrijs);
+      padding: 20px 40px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--subtekst);
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── RESPONSIVE ─────────────────────────────────────────────── */
+    @media (max-width: 600px) {
+      .nav { padding: 14px 20px; }
+      .nav-tagline { display: none; }
+      #page-start { padding: 40px 0 60px; }
+      .start-header h1 { font-size: 1.7rem; }
+      .start-info { flex-direction: column; gap: 16px; }
+      .start-form { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVIGATIEBALK ─────────────────────────────────────────── -->
+  <nav class="nav">
+    <a href="#" class="nav-logo">Blue<span>Bricks</span></a>
+    <span class="nav-tagline">Kandidatenassessment</span>
+  </nav>
+
+  <!-- ── STARTSCHERM ───────────────────────────────────────────── -->
+  <div id="page-start" class="page container">
+    <div class="start-header">
+      <span class="start-badge">Assessment</span>
+      <h1>Klaar om te laten zien wie je bent?</h1>
+      <p>Blue Bricks gelooft dat succes begint bij mensen. Dit assessment helpt ons om jouw werkstijl en denkvermogen beter te begrijpen. Er zijn geen trucjes — beantwoord elke vraag zoals jij het in de praktijk zou doen.</p>
+    </div>
+
+    <div class="start-info">
+      <div class="start-info-item">
+        <div class="icon">📋</div>
+        <span><strong>40 vragen</strong><br>in twee onderdelen</span>
+      </div>
+      <div class="start-info-item">
+        <div class="icon">⏱</div>
+        <span><strong>±25 minuten</strong><br>geen tijdslimiet</span>
+      </div>
+      <div class="start-info-item">
+        <div class="icon">🎯</div>
+        <span><strong>Eerlijk antwoorden</strong><br>geen goede of foute keuze</span>
+      </div>
+    </div>
+
+    <div class="start-form">
+      <label for="kandidaat-naam">Jouw volledige naam</label>
+      <input
+        type="text"
+        id="kandidaat-naam"
+        placeholder="Bijv. Jan de Vries"
+        autocomplete="name"
+      />
+      <div class="error-msg" id="naam-error">Vul je naam in om door te gaan.</div>
+      <button class="btn-primary" onclick="startAssessment()">Aan de slag →</button>
+    </div>
+  </div>
+
+  <!-- ── HR PLACEHOLDER ────────────────────────────────────────── -->
+  <div id="page-hr-placeholder" class="page">
+    <div class="container">
+      <h2>HR-dashboard</h2>
+      <p>Kandidatenresultaten worden hier zichtbaar in fase 4.</p>
+    </div>
+  </div>
+
+  <!-- ── FOOTER ────────────────────────────────────────────────── -->
+  <footer class="footer">
+    &copy; 2026 Blue Bricks — Intern gebruik
+  </footer>
+
+  <script>
+    // ── ROUTER ──────────────────────────────────────────────────
+    function router() {
+      const hash = window.location.hash;
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+
+      if (hash === '#hr') {
+        document.getElementById('page-hr-placeholder').classList.add('active');
+      } else {
+        document.getElementById('page-start').classList.add('active');
+      }
+    }
+
+    window.addEventListener('hashchange', router);
+    window.addEventListener('load', router);
+
+    // ── START ────────────────────────────────────────────────────
+    function startAssessment() {
+      const input = document.getElementById('kandidaat-naam');
+      const errorEl = document.getElementById('naam-error');
+      const naam = input.value.trim();
+
+      if (!naam) {
+        input.classList.add('error');
+        errorEl.classList.add('visible');
+        input.focus();
+        return;
+      }
+
+      input.classList.remove('error');
+      errorEl.classList.remove('visible');
+
+      // Sla naam op voor gebruik in latere fases
+      sessionStorage.setItem('bb_naam', naam);
+
+      // Navigeer naar vragenflow (komt in fase 2)
+      alert('Fase 2 komt eraan! Naam opgeslagen: ' + naam);
+    }
+
+    // Verwijder error styling bij typen
+    document.getElementById('kandidaat-naam').addEventListener('input', function () {
+      this.classList.remove('error');
+      document.getElementById('naam-error').classList.remove('visible');
+    });
+
+    // Enter-toets op naam-veld
+    document.getElementById('kandidaat-naam').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') startAssessment();
+    });
+  </script>
+</body>
+</html>
